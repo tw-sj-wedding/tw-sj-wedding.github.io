@@ -148,20 +148,21 @@ python3 tools/sync-gallery-sizes.py             # 실제 반영
 `index.html` 의 `maps.js?ncpKeyId=` 뒤를 교체하면 됩니다.
 
 ### 사진 교체하기
-지금 사진은 **스튜디오 2차 수정본(보정본) 31장**입니다 (2026-11-03).
+지금 사진은 **스튜디오 4차 수정본(보정본)** 31장 중 겹치는 컷 3장을 뺀 **28장**입니다 (2026-11-29).
+뺀 사진과 이유는 스크립트의 `GALLERY` 위 주석에 있습니다.
 원본(장당 20~100MB)은 커밋하지 않고 `tools/make-web-photos.sh 원본폴더` 로 줄인 사본만 올립니다
-(메타데이터 제거, 파일명 접두어 `r2` = 2차 수정본).
-*   메인 인물: `upload/images/main_r2.jpg` — 1200x1600(3:4)로 자른 것
-*   카톡 공유: `upload/images/kakao_share_r2.jpg` (800x600, `og:image`) — 같은 사진의 상반신
-*   갤러리: `upload/gallery/r2_NN.jpg`(확대 화면, 긴 변 1600) + `r2_NN_s.jpg`(타일 배경, 가로 640).
+(메타데이터 제거, 파일명 접두어 `r4` = 4차 수정본).
+*   메인 인물: `upload/images/main_r4.jpg` — 1200x1600(3:4)로 자른 것
+*   카톡 공유: `upload/images/kakao_share_r4.jpg` (800x600, `og:image`) — 같은 사진의 상반신
+*   갤러리: `upload/gallery/r4_NN.jpg`(확대 화면, 긴 변 1600) + `r4_NN_s.jpg`(타일 배경, 가로 640).
     매스너리 2열, 처음 8장 + '사진 더보기'. 어떤 사진을 몇 번째에 둘지, 메인·공유 사진을 어디서 자를지는
     전부 스크립트 맨 위의 목록이 정합니다.
 
-사진이 다시 오면(3차 수정본 등):
-1.  `tools/make-web-photos.sh` 의 `PREFIX` 를 `r3` 처럼 바꿔 **새 파일명**으로 만듭니다.
+사진이 다시 오면(5차 수정본 등):
+1.  `tools/make-web-photos.sh` 의 `PREFIX` 를 `r5` 처럼 바꿔 **새 파일명**으로 만듭니다.
     같은 이름으로 덮어쓰면 카톡 인앱 브라우저와 카카오 공유 썸네일이 옛 사진을 오래 붙잡습니다.
     장수·순서가 바뀌면 `GALLERY` 목록을, 메인·공유 사진은 `HERO`·`SHARE`(와 자르는 영역)를 고칩니다.
-2.  `index.html` 의 갤러리 `<a>`(href·배경), 메인 `src`, `og:image` 를 새 파일명으로 바꾸고 옛 `r2_*` 파일을 지웁니다.
+2.  `index.html` 의 갤러리 `<a>`(href·배경), 메인 `src`, `og:image` 를 새 파일명으로 바꾸고 옛 `r4_*` 파일을 지웁니다.
 3.  `python3 tools/sync-gallery-sizes.py` 로 `data-size` 를 맞추고 `npm test`
     (`tests/invitation.test.mjs` 가 빠진 파일·안 쓰는 갤러리 사진·크기 불일치를 잡습니다).
 4.  카카오 공유 디버거에서 `https://tw-sj-wedding.github.io/` 캐시를 초기화합니다.
